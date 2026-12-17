@@ -76,18 +76,21 @@ npx serve .
 
 ## 部署到 GitHub Pages（免费 HTTPS）
 
-1. 在 GitHub 创建一个仓库（公开/私有均可，公开才能免费使用 Pages）
-2. 把本项目推上去：
+1. 在 GitHub 创建一个仓库：**必须选 Public**（免费账户的私有仓库无法使用 Pages），不要勾选初始化 README
+2. 推送代码：
    ```bash
-   git init
-   git add .
-   git commit -m "足迹打卡 v1.0"
-   git branch -M main
    git remote add origin https://github.com/<你的用户名>/<仓库名>.git
    git push -u origin main
    ```
-3. 仓库 Settings → Pages → Source 选 `main` 分支 `/ (root)` → Save
-4. 等约 1 分钟，访问 `https://<用户名>.github.io/<仓库名>/`
+   首次推送会弹出浏览器窗口登录 GitHub 授权
+3. 仓库 **Settings → Pages → Build and deployment → Source** 选 **Deploy from a branch**，分支选 `main` / `(root)` → Save
+4. 等 1-2 分钟，页面顶部出现绿色 "Your site is live"，访问 `https://<用户名>.github.io/<仓库名>/`
+
+部署后注意：
+
+- **数据不互通**：localhost 和 github.io 是两个独立存储。想迁移测试期数据，先在本机「设置 → 导出备份」，再到线上「导入备份」；高德 Key 也需要在手机上重新填一次
+- **可选加固**：在高德控制台给 Key 的安全设置里加域名白名单（`<用户名>.github.io` 和 `localhost`），防止 Key 被别人的网站盗用
+- 以后更新代码：本地改完 `git add . && git commit -m "说明" && git push`，Pages 自动重新部署
 
 ## 装进 iPhone
 
