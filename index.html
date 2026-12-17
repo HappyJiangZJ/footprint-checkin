@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <meta name="theme-color" content="#0fa08c">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="足迹打卡">
+  <meta name="description" content="一个人的探店打卡地图：景点、美食、酒馆，标记你去过的每一处">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <title>足迹打卡 · 探店地图</title>
+  <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+  <div id="app">
+    <main id="views">
+
+      <!-- 地图页 -->
+      <section class="view active" id="view-map">
+        <div id="map" aria-label="地图"></div>
+
+        <div class="map-search">
+          <span class="ms-ico">🔍</span>
+          <input id="search-input" type="search" placeholder="搜索地点 / 店铺，如：咖啡馆" autocomplete="off">
+        </div>
+
+        <div id="search-panel" class="search-panel" hidden></div>
+
+        <div class="map-fabs">
+          <button id="btn-locate" class="fab" title="回到我的位置">📍</button>
+          <button id="btn-pick" class="fab fab-main" title="在地图中心新增地点">＋</button>
+        </div>
+
+        <div id="center-pin" class="center-pin" hidden>📌</div>
+
+        <div id="pick-bar" class="pick-bar" hidden>
+          <span class="pick-tip">拖动地图，把中心针 📌 对准目标位置</span>
+          <button class="btn ghost sm" id="pick-cancel">取消</button>
+          <button class="btn primary sm" id="pick-ok">就这里</button>
+        </div>
+
+        <div id="map-loading" class="map-loading" hidden><span>地图加载中…</span></div>
+
+        <div id="map-lock" class="map-lock" hidden>
+          <div class="lock-card">
+            <div class="lock-ico">🗺️</div>
+            <h3>地图还没启用</h3>
+            <p id="map-lock-msg">请先配置高德地图 Key</p>
+            <button class="btn primary" id="map-lock-btn">去设置</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 记录页 -->
+      <section class="view page" id="view-list">
+        <div class="page-inner" id="list-root"></div>
+      </section>
+
+      <!-- 想去页 -->
+      <section class="view page" id="view-wishlist">
+        <div class="page-inner" id="wish-root"></div>
+      </section>
+
+      <!-- 设置页 -->
+      <section class="view page" id="view-settings">
+        <div class="page-inner" id="settings-root"></div>
+      </section>
+
+    </main>
+
+    <!-- 底部标签栏 -->
+    <nav id="tabbar">
+      <button class="tab active" data-view="map"><span class="tab-icon">🗺️</span>地图</button>
+      <button class="tab" data-view="list"><span class="tab-icon">📋</span>记录</button>
+      <button class="tab" data-view="wishlist"><span class="tab-icon">⭐</span>想去</button>
+      <button class="tab" data-view="settings"><span class="tab-icon">⚙️</span>设置</button>
+    </nav>
+  </div>
+
+  <div id="toast-root"></div>
+
+  <noscript>本应用需要启用 JavaScript 才能使用。</noscript>
+  <script>
+    // 开发期错误可视化：未捕获的 JS 错误显示为顶部红条，避免"点击无反应"式静默失败
+    (function () {
+      function show(msg) {
+        var bar = document.createElement('div');
+        bar.textContent = '⚠ ' + msg;
+        bar.style.cssText = 'position:fixed;top:0;left:0;right:0;z-index:99999;'
+          + 'background:#e5484d;color:#fff;font:12px/1.6 monospace;'
+          + 'padding:6px 10px;word-break:break-all;white-space:pre-wrap;';
+        (document.body || document.documentElement).appendChild(bar);
+      }
+      window.addEventListener('error', function (e) {
+        show((e.message || '脚本错误') + '  @ ' + (e.filename || '').split('/').pop() + ':' + (e.lineno || 0));
+      });
+      window.addEventListener('unhandledrejection', function (e) {
+        var r = e.reason;
+        show('Promise 未处理异常: ' + ((r && r.message) || r));
+      });
+    })();
+  </script>
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>
